@@ -1,0 +1,38 @@
+name: Build Daily Life App
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repo
+        uses: actions/checkout@v3
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v3
+        with:
+          node-version: 18
+
+      - name: Install dependencies
+        run: npm install
+
+      - name: Build project
+        run: npm run build
+
+      - name: Package Windows Installer (Placeholder)
+        run: echo "Here you would run electron-builder to generate DailyLife-Setup.exe"
+
+      - name: Package Android APK (Placeholder)
+        run: echo "Here you would run capacitor + gradlew assembleRelease to generate DailyLife-release.apk"
+
+      - name: Upload Artifacts
+        uses: actions/upload-artifact@v3
+        with:
+          name: DailyLife-Builds
+          path: |
+            dist/**
+            android/app/release/**
